@@ -1,0 +1,101 @@
+### Code:
+
+https://github.com/codewithdary/symfony-6-course
+
+### Course:
+
+https://www.youtube.com/watch?v=QPky3r2prEI
+
+## Install
+
+    composer create-project symfony/skeleton:"6.4.*" my_project_directory
+
+Установленная версия:
+
+    bin/console --version
+
+## Debug bar Error
+
+> Если не загружается debug toolbar, нужна строчка в конфигурации Apache
+
+> Это также влияет на работу маршрутов, которые иначе могут не работать!
+
+    FallbackResource /index.php
+
+Пример
+
+    ServerName symfony.local
+    ServerAdmin webmaster@localhost
+    DocumentRoot /home/user/server/symfony.local/public/
+    <Directory /home/user/server/symfony.local/public/>
+        Options Indexes FollowSymLinks MultiViews
+        AllowOverride All
+        Require all granted
+        FallbackResource /index.php
+    </Directory>
+
+Ссылки
+
+https://modern-develop.ru/blogs/oshibka-error-occurred-while-loading-web-debug-toolbar-v-symfony
+
+https://symfony.com/doc/current/setup/web_server_configuration.html#apache
+
+https://stackoverflow.com/questions/50059794/symfony-4-an-error-occurred-while-loading-the-web-debug-toolbar
+
+## Ошибка доступа к raw.githubusercontent.com/.../index.json при установке Symfony
+
+    curl error 28 while downloading https://raw.githubusercontent.com/symfony/recipes/flex/main/index.json: Failed to connect to raw.githubusercontent.com port 443  after 10000 ms: Timeout was reached
+
+По какой-то причине доступ к этому ресурсу ограничен. Также может не работать SSL или неправильно работать цепочка SSL.  
+
+Еще раз проверить доступ можно так
+
+    curl https://raw.githubusercontent.com/symfony/recipes/flex/main/index.json
+
+
+Возможное решение здесь.   
+https://github.com/symfony/symfony/discussions/48733   
+
+
+После частичной остановившейся установки в файле `my_project_directory\composer.json` внизу есть блок 
+
+    "extra": {
+        "symfony": {
+            "allow-contrib": false,
+            "require": "6.4.*"
+        }
+    }
+
+Добавить сюда строчку, по которой есть доступ к нужному ресурсу  
+
+    "extra": {
+       "symfony": {
+           "allow-contrib": false,
+           "require": "6.2.*",
+           "endpoint": ["https://raw.githack.com/symfony/recipes/flex/main/index.json"]
+       }
+   }
+
+И после этого запустить 
+
+    composer require webapp
+
+Cпособ помог. Но также то работал, то не работал доступ к `https://repo.packagist.org/packages.json` и `https://repo.packagist.org/p2/symfony/webapp-pack.json`, которые нужны при установке командой `composer require webapp`.  
+Также всплывала ошибка 
+
+    `Executing script importmap:require [KO] [KO] Script importmap:require returned with error code 255`.
+
+Советы были такие:
+
+    Ошибка «Executing script importmap:require [KO] [KO] Script importmap:require returned with error code 255» возникала из-за попытки загрузить класс «AssetDependency» из пространства «Symfony\Component\AssetMapper». 
+
+    Решение заключалось в использовании другой версии пакета, например symfony/stimulus-bundle:2.x-dev, которая, по мнению разработчиков, работала без ошибок.
+
+Как при такой проблеме установить скелетон, а не webapp - не удалось выяснить.  
+
+## Файлы compose...yaml
+
+После установки они мешают отключить Docker и вступают в конфликт с файлом `docker-compose.yml`.  
+Решение - переименовать их в `off-compose..yaml`.  
+
+##
