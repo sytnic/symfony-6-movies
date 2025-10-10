@@ -6,6 +6,26 @@ https://github.com/codewithdary/symfony-6-course
 
 https://www.youtube.com/watch?v=QPky3r2prEI
 
+### VS Extensions
+
+Какие extensions у него в VSCode:
+- Community material theme
+- PHP Intelephense by Ben Mewburn
+- PHPDoc Comment by Rex Shi
+- PHP Namespace Resolver by Mehedi Hassan
+- HTML Snippets by Mohamed Abusaid
+- Javascript (JS6) code snippets by charalampos karypidis
+- Symfony code snippets And Twig Support & Yaml by Nadim Al Abdou
+- Symfony for VSCode
+- Twig by whatwedo
+- Twig Language 2 by mblode
+- Twig Language by mblode
+
+also:  
+- VScode Great Icons by Emmanuel Beziat
+- Bracket Pair Colorizer by CoenraadS
+- Emmet Live by Yuri Semeniuk
+
 ## Install
 
     composer create-project symfony/skeleton:"6.4.*" my_project_directory
@@ -98,4 +118,61 @@ Cпособ помог. Но также то работал, то не рабо�
 После установки они мешают отключить Docker и вступают в конфликт с файлом `docker-compose.yml`.  
 Решение - переименовать их в `off-compose..yaml`.  
 
-##
+## 6. Controllers
+
+Устаревшая команда.  
+Команда для настройки конфигурации аннотации для контроллеров. Вообще, их 4 вида YAML, XML, PHP и аннотации. Вероятно, создаёт файл `config/routes/annotations.yaml` . В современной реализации это не нужно.     
+https://symfony.com/doc/5.x/page_creation.html#annotation-routes   
+
+    composer require annotations
+
+Список команд
+
+    bin/console
+
+Пример команды
+
+    bin/console help
+
+Установка maker'a  
+https://symfony.com/bundles/SymfonyMakerBundle/current/index.html  
+
+    composer require --dev symfony/maker-bundle
+
+Список команд maker'a
+
+    php bin/console list make
+
+Создание контроллера  
+https://symfony.com/doc/current/controller.html#generating-controllers  
+
+    symfony console make:controller MoviesController
+    # or
+    php bin/console make:controller MoviesController
+
+Устаревший способ реализации маршрутов, введённый при PHP 7.1: 
+
+```php
+    /**
+     * oldMethod
+     * 
+     * @Route("/old", name="old")
+     */
+    public function oldMethod(): JsonResponse
+    {
+        return $this->json([
+            'message' => 'Old method',
+            'path' => 'src/Controller/MoviesController.php',
+        ]);
+    }
+```
+
+Сейчас используются аннотации прямо перед объявлением метода.
+
+    #[Route('/movie', name: 'movies')]
+    public function index(): JsonResponse
+    {
+        // ...
+    }
+
+## 
