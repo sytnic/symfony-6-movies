@@ -169,10 +169,48 @@ https://symfony.com/doc/current/controller.html#generating-controllers
 
 Сейчас используются аннотации прямо перед объявлением метода.
 
+```php
     #[Route('/movie', name: 'movies')]
     public function index(): JsonResponse
     {
         // ...
     }
+```
 
-## 
+## 7. Route Parameters in Symfony
+
+Указание маршрута с параметром:
+
+    #[Route('/movies/{name}', name: 'movies')]
+
+Посмотреть все существующие маршруты из терминала:
+
+    bin/console debug:router
+
+Пример ответа
+
+    ---------------- -------- -------- ------ --------------------------
+    Name             Method   Scheme   Host   Path
+    ---------------- -------- -------- ------ --------------------------
+    _preview_error   ANY      ANY      ANY    /_error/{code}.{_format}
+    movies           ANY      ANY      ANY    /movies/{name}
+    ---------------- -------- -------- ------ --------------------------
+
+Указать метод маршрута
+
+    #[Route('/movies/{name}', name: 'movies', methods:['GET', 'HEAD'])]
+
+Вывод
+
+    ---------------- ---------- -------- ------ --------------------------
+    Name             Method     Scheme   Host   Path
+    ---------------- ---------- -------- ------ --------------------------
+    _preview_error   ANY        ANY      ANY    /_error/{code}.{_format}
+    movies           GET|HEAD   ANY      ANY    /movies/{name}
+    ---------------- ---------- -------- ------ --------------------------
+
+Необязательный параметр, использовать параметр по умолчанию
+
+    #[Route('/movies/{name}', name: 'movies', defaults:['name' => null], methods:['GET', 'HEAD'])]
+
+##
