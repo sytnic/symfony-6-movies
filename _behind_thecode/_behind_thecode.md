@@ -64,6 +64,9 @@ https://stackoverflow.com/questions/50059794/symfony-4-an-error-occurred-while-l
 
 ## Ошибка доступа к raw.githubusercontent.com/.../index.json при установке Symfony
 
+> Этот репозиторий создан с работающим https://raw.githubusercontent.com/symfony/recipes/flex/main/index.json,  
+> решения не понадобились.  
+
     curl error 28 while downloading https://raw.githubusercontent.com/symfony/recipes/flex/main/index.json: Failed to connect to raw.githubusercontent.com port 443  after 10000 ms: Timeout was reached
 
 По какой-то причине доступ к этому ресурсу ограничен. Также может не работать SSL или неправильно работать цепочка SSL.  
@@ -213,4 +216,19 @@ https://symfony.com/doc/current/controller.html#generating-controllers
 
     #[Route('/movies/{name}', name: 'movies', defaults:['name' => null], methods:['GET', 'HEAD'])]
 
-##
+## 8. Views in Symfony 
+
+Установка папки template и базового twig-шаблона  
+
+    composer require twig
+
+Настройка Emmet в VS Code для удобной работы в twig-файлах
+
+- File > Preferences > Settings 
+- Вбить в поиск `settings`
+- В `Editor: Font Ligatures` жмем на ссылке `Edit in settings.json`
+- В любом месте файла добавляем строку
+
+      "emmet.includeLanguages": {"twig": "html"},
+
+После настройки контроллера и добавления html-тегов в twig-файл, можно получить страницу в браузере.

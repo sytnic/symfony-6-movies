@@ -5,9 +5,11 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\Response;
 
 final class MoviesController extends AbstractController
 {
+    /* // Вывод json'a на страницу
     #[Route('/movies/{name}', name: 'movies', defaults:['name' => null], methods:['GET', 'HEAD'])]
     public function index($name): JsonResponse
     {
@@ -16,5 +18,13 @@ final class MoviesController extends AbstractController
             'message' => $name,
             'path' => 'src/Controller/MoviesController.php',
         ]);
+    }
+    */
+
+    /* Вывод twig-шаблона на страницу */
+    #[Route('/movies', name: 'movies')]
+    public function index(): Response
+    {
+        return $this->render('index.html.twig');
     }
 }
