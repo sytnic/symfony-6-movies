@@ -226,7 +226,7 @@ https://symfony.com/doc/current/controller.html#generating-controllers
 
 - File > Preferences > Settings 
 - Вбить в поиск `settings`
-- В `Editor: Font Ligatures` жмем на ссылке `Edit in settings.json`
+- Нужно добраться до файла `settings.json`. Можно в `Editor: Font Ligatures` нажать по ссылке `Edit in settings.json`
 - В любом месте файла добавляем строку
 
       "emmet.includeLanguages": {"twig": "html"},
