@@ -10,21 +10,21 @@ https://www.youtube.com/watch?v=QPky3r2prEI
 
 Какие extensions у него в VSCode:
 - Community material theme
-- PHP Intelephense by Ben Mewburn
-- PHPDoc Comment by Rex Shi
-- PHP Namespace Resolver by Mehedi Hassan
-- HTML Snippets by Mohamed Abusaid
-- Javascript (JS6) code snippets by charalampos karypidis
-- Symfony code snippets And Twig Support & Yaml by Nadim Al Abdou
-- Symfony for VSCode
-- Twig by whatwedo
-- Twig Language 2 by mblode
-- Twig Language by mblode
+- PHP Intelephense - by Ben Mewburn
+- PHPDoc Comment - by Rex Shi
+- PHP Namespace Resolver - by Mehedi Hassan
+- HTML Snippets - by Mohamed Abusaid
+- Javascript (JS6) code snippets - by charalampos karypidis
+- Symfony code snippets And Twig Support & Yaml - by Nadim Al Abdou
+- Symfony for VSCode - by TheNouillet
+- Twig - by whatwedo
+- Twig Language 2 - by mblode
+- Twig Language - by mblode
 
 also:  
-- VScode Great Icons by Emmanuel Beziat
-- Bracket Pair Colorizer by CoenraadS
-- Emmet Live by Yuri Semeniuk
+- VScode Great Icons - by Emmanuel Beziat
+- Bracket Pair Colorizer - by CoenraadS
+- Emmet Live by - Yuri Semeniuk
 
 ## Install
 
@@ -232,3 +232,30 @@ https://symfony.com/doc/current/controller.html#generating-controllers
       "emmet.includeLanguages": {"twig": "html"},
 
 После настройки контроллера и добавления html-тегов в twig-файл, можно получить страницу в браузере.
+
+Twig позволяет также исследовать полученную из контроллера переменную так:
+
+    {{ dump(title) }}
+
+Условный оператор в twig:
+
+```twig
+
+{% if title %}
+    <p>{{ title }} is a movie</p>
+{% else %}
+    <p>No title has been set.</p>
+{% endif %} 
+```
+
+## 9. Twig in Symfony
+
+В файле `config\packages\twig.yaml` можно самому определить глобальные переменные для twig, которые будут использованы везде. Для этого нужно добавить секцию `globals`:
+
+    twig:
+        file_name_pattern: '*.twig'
+        globals:
+            author: Code With Dary
+
+## 10. 
+

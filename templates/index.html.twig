@@ -1,5 +1,23 @@
-{% if title %} 
-    <p>{{ title }} is a movie.</p>
-{% else %}
-    <p>No title has been set.</p>
-{% endif %}
+{% extends "base.html.twig" %}
+
+{# блок тайтл из базового шаблона, устанавливает тайтл в head #}
+{% block title %} 
+    Movies Page
+{% endblock %}
+
+{# в этом блоке берутся переменные из контроллера #}
+{% block body %}
+
+    {# в twig for отличается от php #}
+    {% for movie in movies %}
+        <li>{{ movie }}</li>
+    {% endfor %}
+
+    {# глобальные переменные, доступны без контроллера #}
+    {{ _self }}     {# название текущей страницы #}
+    {{ _charset }}  {# кодировка #}
+
+    {# своя глобальная переменная из \config\packages\twig.yaml #}
+    {{ author }}
+
+{% endblock %}

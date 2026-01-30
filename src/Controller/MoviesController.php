@@ -24,7 +24,12 @@ final class MoviesController extends AbstractController
     /* Вывод twig-шаблона на страницу */
     #[Route('/movies', name: 'movies')]
     public function index(): Response
-    {
-        return $this->render('index.html.twig', ['title' => 'Avengers: Endgame']);
+    {        
+        $movies = ["Avengers: Endgame", "Inception", "Loki", "Black Widow"];
+
+        // return $this->render('index.html.twig', ['title' => 'Avengers: Endgame']);
+        return $this->render('index.html.twig', array(
+            'movies' => $movies
+        ));
     }
 }
